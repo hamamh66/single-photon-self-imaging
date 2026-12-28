@@ -1,41 +1,17 @@
 # Single-photon self-imaging
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24576210.svg)](https://doi.org/10.5281/zenodo.24576210)
+**H. Hamam · v1.1.0 · MIT**
 
-Code and data for the study *Exact Photon-Count Recurrence with Low Optical-Mode Overlap in Wavelength-Scale Periodic Fields*.
+Reproduction files for *When the Image Recurs but the Optical Mode Does Not: Self-Imaging behind Wavelength-Scale Gratings*. The original study of exact photon-count recurrence is archived as [v1.0.0](https://doi.org/10.5281/zenodo.24576210). This release adds a camera readout and its dependence on lateral registration. All results are analytical or simulated.
 
-A spatially resolving photon counter can record the same outcome distribution at two planes while the underlying optical mode has changed. The notebooks compare the complete outcome distribution of a single-photon position measurement, including the no-click outcome, with the squared state overlap maximized over lateral translations. They cover:
+## Reproduce the results
 
-- a three-order mode with an overlap floor of 1/2 attained at an exact image recurrence;
-- square nine-mode states, whose maximum overlap is reached at one of four shifts, including a construction with identical pixel and no-click probabilities and a maximum overlap of exactly 1/4;
-- perfectly conducting slit screens with three and with five propagating orders, solved for TE and TM incidence, including a scan of one-, two- and three-slit screens, an imaging-receiver model, a harmonic audit, convergence checks, an independent discretization and a sensitivity analysis.
+Install the packages in requirements.txt in a Python environment with Jupyter. Start from the repository root.
 
-## Contents
+1. Run notebooks/Self_Imaging_Recurrence_Scan_and_Sensitivity.ipynb for the modal examples, grating search, convergence and fabrication tolerances. The baseline outputs are in results/. The other two notebooks in notebooks/ provide independent examples of the square spectrum and grating search.
+2. Run Self_Imaging_Refocusing_and_Operating_Conditions.ipynb for the refocusing curves, photon bounds and operating conditions. Compare with Overview.pdf, Refocusing.pdf, Operating_Conditions.pdf and refocusing_and_operating_conditions_summary.json. In the summary null denotes an unbounded photon budget for the matched single slit.
+3. Run `python registration.py` with NumPy. Compare with registration_results.txt. The test integrates the complex field on 2048 positions for 128 shifts and 200 seeded examples. Registration.pdf plots the TE case using the registered peak times |sin u| and the smaller of |sin u| and |cos u|, where u is the common beat phase.
 
-| Path | Content |
-|---|---|
-| `notebooks/Self_Imaging_Recurrence_Scan_and_Sensitivity.ipynb` | Reproduces every number, table and figure of the study in one run |
-| `notebooks/Quantum_Click_Self_Imaging_2D.ipynb` | Standalone nine-mode benchmark on a 1.7-wavelength square cell |
-| `notebooks/Quantum_Field_Diffraction_Intensity_Self_Imaging.ipynb` | Stochastic (differential-evolution) search over the same slit families |
-| `results/self_imaging_recurrence_summary.json` | All reported quantities, as written by the main notebook |
-| `results/*.pdf` | Figures produced by the main notebook |
-| `Self_Imaging_Propagation.html` | Interactive animation of the three-order mode; open in a browser |
+The 11-click calculation uses an exact binomial tail for a registered two-bin receiver. Full-camera budgets use sufficient Chernoff bounds. The shift-minimized distance describes separation of ideal profiles under a constant unknown translation. It does not assign a finite-sample error to an uncalibrated camera.
 
-## Running
-
-```
-pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute notebooks/Self_Imaging_Recurrence_Scan_and_Sensitivity.ipynb
-```
-
-The main notebook runs in about 35 minutes on two CPU cores and prints its progress. Figures and the summary are written to `outputs/Quantum_Field_Diffraction/`. On Google Colab they are written to `/content` and copied to `MyDrive/Outputs/Quantum_Field_Diffraction/`. The stored outputs were produced with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11.
-
-All lengths are in units of the wavelength. The screens are zero-thickness perfect conductors, invariant along the slits, under monochromatic normal incidence. The detector models are stated in the notebooks. No measured data are used.
-
-## Citation
-
-Version 1.0.0 is archived at https://doi.org/10.5281/zenodo.24576210.
-
-## License
-
-MIT. See `LICENSE`.
+The screens are ideal zero-thickness conductors. Lengths are in wavelengths. Open Self_Imaging_Propagation.html locally for the original interactive illustration.
